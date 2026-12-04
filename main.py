@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 import argparse
 from prompts import system_prompt
-from call_function import available_functions
+from call_function import available_functions, call_function
 import json
 
 
@@ -48,7 +48,7 @@ def main():
 
     user_prompt = args.user_prompt
 
-    if args.verbose is True:
+    if args.verbose:
         print(f"User prompt: {user_prompt}")
         print(f"Prompt tokens: {prompt_tokens}")
         print(f"Response tokens: {completion_tokens}")
@@ -56,8 +56,15 @@ def main():
 
     if message.tool_calls:
         for tool_call in message.tool_calls:
-            function_args = json.loads(tool_call.function.arguments or "{}")
-            print(f"Calling funtion: {tool_call.function.name}({function_args})")
+            #function_args = json.loads(tool_call.function.arguments or "{}")
+            #print(f"Calling funtion: {tool_call.function.name}({function_args})")
+            result_message = call_function(tool_call, args.verbose)
+            if not result_message["content"]:
+                raise Exception("result_message has no content")
+
+            if args.verbose:
+                print(f"-> {result_message['content']}")
+
     else:
         print(response.choices[0].message.content)
 

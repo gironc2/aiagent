@@ -5,13 +5,13 @@ schema_get_file_content = {
     "type": "function",
     "function": {
         "name": "get_file_content",
-        "description": "Lists contents in a specified file relative to the working directory, providing its contents",
+        "description": "Reads a file's contents in a specified file relative to the working directory, providing its contents",
         "parameters": {
             "type": "object",
             "properties": {
                 "file_path": {
                     "type": "string",
-                    "description": "File path to list contents from, relative to the working directory (default is the working directory itself)",
+                    "description": "File path to read contents from, relative to the working directory (e.g. 'lorem.txt')",
                 },
             },
             "required": ["file_path"],

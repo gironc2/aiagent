@@ -4,13 +4,13 @@ schema_write_file = {
     "type": "function",
     "function": {
         "name": "write_file",
-        "description": "Write text to a specified file relative to the working directory, to write file including overwriting existing file",
+        "description": "Writes text to a file relative to the working directory, creating the file if it doesn't exist or overwriting it if it does",
         "parameters": {
             "type": "object",
             "properties": {
                 "file_path": {
                     "type": "string",
-                    "description": "File path to the file to write, relative to the working directory (default is the working directory itself)",
+                    "description": "Path to the file to write, relative to the working directory (e.g. 'README.md')",
                 },
                 "content": {
                     "type": "string",
